@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasang foto label aki ke Mode 3D</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #202328; color: #E5E7EB; max-width: 38rem; margin: 0 auto; padding: 1.5rem; line-height: 1.6; }
+  h1 { font-size: 1.4rem; }
+  label, button { display: inline-block; min-height: 44px; }
+  button { background: #F5A524; border: 0; border-radius: 6px; padding: 0 1.25rem; font: inherit; font-weight: 700; color: #1F2937; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  img { display: block; max-width: 100%; margin: 1rem 0; }
+  code { color: #F5A524; }
+</style>
+</head>
+<body>
+<h1>Pasang foto label aki ke Mode 3D</h1>
+<p>Halaman ini untuk guru. Mode 3D dibuka lewat <code>file://</code>, jadi foto harus disimpan di dalam berkas <code>3d-tekstur.js</code>.</p>
+<ol>
+  <li><label for="pick">Pilih foto label aki:</label> <input type="file" id="pick" accept="image/*"></li>
+  <li><button type="button" id="save" disabled>Unduh 3d-tekstur.js</button></li>
+  <li>Salin berkas unduhan itu ke folder simulator, ganti <code>3d-tekstur.js</code> yang lama.</li>
+  <li>Salin juga fotonya ke <code>assets/foto/3d-label-aki.jpg</code> dan catat sumbernya di <code>assets/KREDIT.md</code>.</li>
+</ol>
+<p id="status" role="status"></p>
+<img id="preview" alt="Pratinjau foto label aki" hidden>
+<script src="3d-tekstur.js"></script>
+<script>
+  let data = '';
+  const byId = (id) => document.getElementById(id);
+  byId('pick').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        data = c.toDataURL('image/jpeg', 0.88);
+        byId('preview').src = data;
+        byId('preview').hidden = false;
+        byId('save').disabled = false;
+        byId('status').textContent = 'Foto siap (' + c.width + ' x ' + c.height + ' piksel).';
+      };
+      img.onerror = () => { byId('status').textContent = 'Berkas itu tidak bisa dibaca sebagai gambar. Pilih JPG atau PNG.'; };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  byId('save').addEventListener('click', () => {
+    const js = 'window.BATERAI_TEKSTUR = ' + JSON.stringify(Object.assign({}, window.BATERAI_TEKSTUR, { label: data })) + ';\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+    a.download = '3d-tekstur.js';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+</script>
+</body>
+</html>

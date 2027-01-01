@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aki dalam Aksi - Media Pembelajaran Baterai Kendaraan Ringan</title>
+  <meta name="description" content="Animasi interaktif pembelajaran baterai kendaraan ringan." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='6' width='18' height='14' rx='2' fill='%23FACC15' stroke='%231F2937' stroke-width='1.5'/%3E%3Crect x='7' y='3.5' width='3' height='2.5' rx='0.5' fill='%23EF4444'/%3E%3Crect x='14' y='3.5' width='3' height='2.5' rx='0.5' fill='%23374151'/%3E%3Cpath d='M8 10v5M6.5 12.5h3' stroke='%23DC2626' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M14.5 12.5h3' stroke='%231F2937' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-tag">MEDIA PEMBELAJARAN INTERAKTIF</div>
+      <h2 class="welcome-title" id="welcomeTitle">Aki dalam Aksi</h2>
+      <p class="welcome-sub">Simulasi baterai kendaraan ringan 12V dalam format 2D bertahap dan model 3D interaktif.</p>
+      <div class="welcome-grid">
+        <div class="welcome-block">
+          <h3>Tujuan Pembelajaran</h3>
+          <ul class="welcome-list">
+            <li>Menjelaskan fungsi baterai dalam sistem kelistrikan kendaraan ringan.</li>
+            <li>Mengidentifikasi konstruksi baterai lead-acid 12V (6 sel).</li>
+            <li>Memahami proses discharge dan charge serta tegangan normal.</li>
+            <li>Melakukan pemeriksaan dasar dan menerapkan K3 baterai.</li>
+          </ul>
+        </div>
+        <div class="welcome-block welcome-guide">
+          <h3>Cara Menggunakan</h3>
+          <ul class="welcome-list">
+            <li><strong>Mode 2D:</strong> ikuti 5 modul berurutan lewat menu di kiri.</li>
+            <li><strong>Mode 3D:</strong> putar model, buka cutaway, dan jalankan simulasi START/RUN.</li>
+            <li><strong>Alat ukur &amp; diagnosis:</strong> praktikkan multimeter, hydrometer, dan studi kasus di Modul 4.</li>
+            <li><strong>K3 &amp; Laporan:</strong> latih K3, kerjakan kuis, dan cetak laporan hasil belajar di Modul 5.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="welcome-actions">
+        <button class="btn btn-primary" id="welcomeStart2D">Mulai Belajar (2D)</button>
+        <button class="btn btn-secondary welcome-narr-btn" id="welcomeStartNarr" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <span>Mulai dengan Suara</span>
+        </button>
+        <a class="btn btn-secondary" href="3d.html">Langsung ke Mode 3D</a>
+      </div>
+      <p class="welcome-note">Catatan: nilai tegangan/arus adalah acuan pembelajaran untuk aki lead-acid 12V. Selalu ikuti prosedur K3 bengkel. Gambar komponen dan alat pada media ini dibuat dengan AI (ChatGPT) sebagai ilustrasi pembelajaran; bentuk dan detailnya dapat berbeda dari benda asli.</p>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- SIDEBAR / HEADER NAV -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="6" width="18" height="13" rx="2" fill="#FACC15" stroke="#1F2937" stroke-width="1.5"/>
+            <rect x="7" y="3.5" width="3" height="2.5" rx="0.5" fill="#EF4444"/>
+            <rect x="14" y="3.5" width="3" height="2.5" rx="0.5" fill="#374151"/>
+            <path d="M8 10v5M6.5 12.5h3" stroke="#DC2626" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M14.5 12.5h3" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Aki dalam Aksi</span>
+          <span class="brand-sub">Baterai Kendaraan Ringan</span>
+        </div>
+      </div>
+
+
+      <nav class="stepper" aria-label="Modul pembelajaran">
+        <p class="stepper-label">MODUL PEMBELAJARAN</p>
+        <button class="step-item active" data-module="1" aria-current="step">
+          <span class="step-num">1</span>
+          <span class="step-info">
+            <span class="step-title">Peran Baterai</span>
+            <span class="step-desc">Fungsi dalam kendaraan</span>
+          </span>
+          <span class="step-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="step-item" data-module="2">
+          <span class="step-num">2</span>
+          <span class="step-info">
+            <span class="step-title">Konstruksi Aki</span>
+            <span class="step-desc">Bagian-bagian baterai</span>
+          </span>
+          <span class="step-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="step-item" data-module="3">
+          <span class="step-num">3</span>
+          <span class="step-info">
+            <span class="step-title">Simulasi Kerja</span>
+            <span class="step-desc">Discharge &amp; charge</span>
+          </span>
+          <span class="step-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="step-item" data-module="4">
+          <span class="step-num">4</span>
+          <span class="step-info">
+            <span class="step-title">Pemeriksaan</span>
+            <span class="step-desc">Diagnosis &amp; gangguan</span>
+          </span>
+          <span class="step-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="step-item" data-module="5">
+          <span class="step-num">5</span>
+          <span class="step-info">
+            <span class="step-title">K3 &amp; Kuis</span>
+            <span class="step-desc">Keselamatan &amp; evaluasi</span>
+          </span>
+          <span class="step-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>Progres belajar</span>
+            <span id="progressText">0%</span>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progres modul">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <p class="sidebar-note">Tip: klik komponen pada gambar untuk melihat penjelasan.<br><br><strong>Catatan:</strong> nilai tegangan adalah acuan pembelajaran (lead-acid 12V). Acuan umum K3 &amp; servis aki.</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu modul" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="topbar-title-wrap">
+            <p class="topbar-eyebrow" id="topbarEyebrow">Modul 1 dari 5</p>
+            <h1 class="topbar-title" id="topbarTitle">Peran Baterai dalam Kendaraan Ringan</h1>
+          </div>
+        </div>
+        <button type="button" class="top-more" id="topMoreBtn" aria-expanded="false" aria-controls="topTools" aria-label="Menu alat: narasi, panduan, glosarium, Mode 3D">⋮</button>
+        <div class="topbar-right" id="topTools">
+          <div class="narr-controls" role="group" aria-label="Kontrol narasi suara">
+            <button class="btn btn-narr" id="btnNarrToggle" type="button" aria-pressed="false" title="Aktif/nonaktifkan narasi suara (tombol N)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span class="narr-btn-label" id="btnNarrLabel">Narasi: OFF</span>
+            </button>
+            <button class="btn btn-narr-mini" id="btnNarrRepeat" type="button" aria-label="Ulangi narasi terakhir" title="Ulangi narasi terakhir (tombol R)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+            <select class="narr-rate" id="narrRate" aria-label="Kecepatan narasi" title="Kecepatan narasi">
+              <option value="0.85">0,85×</option>
+              <option value="1">1×</option>
+              <option value="1.15">1,15×</option>
+            </select>
+            <span class="narr-voice-status" id="narrVoiceStatus" role="status" aria-live="polite" hidden>Voice id-ID</span>
+          </div>
+          <button class="btn btn-ghost" id="btnOpenGuide" type="button" aria-expanded="false" aria-controls="guideOverlay" title="Panduan praktikum & checklist tugas otomatis (tombol P)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            <span class="btn-label">Panduan</span>
+            <span class="topbar-badge" id="guideBtnBadge">0/20</span>
+          </button>
+          <button class="btn btn-ghost" id="btnOpenGlossary" type="button" aria-expanded="false" aria-controls="glossaryOverlay" title="Glosarium istilah teknis baterai (tombol L)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="btn-label">Glosarium</span>
+          </button>
+          <a class="btn btn-secondary" href="3d.html" title="Buka animasi interaktif 3D">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span class="btn-label">Mode 3D</span>
+          </a>
+          <button class="btn btn-ghost" id="btnResetModule" title="Ulangi modul ini">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span class="btn-label">Ulangi</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ==================== MODULE 1 ==================== -->
+        <section class="module active bk" id="module-1" data-module="1">
+          <details class="module-intro bk-intro">
+            <summary>Tujuan pembelajaran</summary>
+            <p class="intro-lead"><strong>Tujuan:</strong> Memahami fungsi utama baterai (aki) pada sistem kelistrikan kendaraan ringan. Pilih komponen pada foto ruang mesin untuk melihat perannya.</p>
+          </details>
+          <div class="bk-bench">
+            <div class="bk-stage">
+              <div class="bk-head">
+                <h2 class="bk-title">Sistem Kelistrikan di Ruang Mesin</h2>
+                <span class="pill pill-live" id="m1StatusPill">Mode: Siap</span>
+              </div>
+              <div class="bk-screen bk-engine" id="m1Photo">
+                <div class="bk-photo bk-exact" id="m1Main"></div>
+                <svg class="bk-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="wireBattStarter" class="bk-wire base" d="M18 46 Q36 76 63 61"/><path id="wireAltBatt" class="bk-wire base" d="M68 48 Q43 16 18 46"/><path id="wireBattLamp" class="bk-wire base" d="M18 46 Q52 100 92 76"/><path id="flowDischarge" class="bk-flow" stroke="#F59E0B" d="M18 46 Q36 76 63 61"/><path id="flowCharge" class="bk-flow" stroke="#10B981" d="M68 48 Q43 16 18 46"/><path id="flowLamp" class="bk-flow" stroke="#F59E0B" d="M18 46 Q52 100 92 76"/></svg>
+                <button type="button" class="bk-pin" data-part="battery" id="part-battery" style="left:18%;top:46%" aria-label="Baterai / Aki"><span>Aki</span></button>
+                <button type="button" class="bk-pin" data-part="starter" id="part-starter" style="left:63%;top:63%" aria-label="Motor Starter"><span>Starter</span></button>
+                <button type="button" class="bk-pin" data-part="alternator" id="part-alternator" style="left:68%;top:45%" aria-label="Alternator"><span>Alternator</span></button>
+                <button type="button" class="bk-pin" data-part="lamp" id="part-lamp" style="left:92%;top:76%" aria-label="Lampu &amp; beban listrik"><span>Lampu/beban</span></button>
+              </div>
+              <div class="bk-chips" id="m1Chips" role="group" aria-label="Pilih komponen">
+                <button type="button" class="bk-chip" data-part="battery">Baterai / Aki</button>
+                <button type="button" class="bk-chip" data-part="starter">Motor Starter</button>
+                <button type="button" class="bk-chip" data-part="alternator">Alternator</button>
+                <button type="button" class="bk-chip" data-part="lamp">Lampu &amp; beban listrik</button>
+              </div>
+              <div class="visual-controls">
+                <button class="btn btn-primary" id="m1PlayFlow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Lihat alur arus (START)</span>
+                </button>
+                <button class="btn btn-secondary" id="m1PlayCharge">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>Lihat alur pengisian</span>
+                </button>
+                <span class="control-hint" id="m1FlowHint">Animasi menunjukkan arah arus listrik secara sederhana.</span>
+              </div>
+            </div>
+            <aside class="bk-panel bk-sheet" id="m1InfoCard">
+              <button type="button" class="bk-sheet-close" aria-label="Tutup penjelasan">&times;</button>
+              <p class="bk-eyebrow">Penjelasan komponen</p>
+              <h2 class="bk-title" id="m1InfoTitle">Baterai (Aki)</h2>
+              <span class="part-tag" id="m1InfoTag">Komponen Utama</span>
+              <div class="info-body">
+                <div class="bk-photo bk-detail" id="m1Detail"></div>
+                <p class="info-text" id="m1InfoText">
+                  Baterai adalah sumber energi listrik awal pada kendaraan. Saat mesin mati, aki menyuplai listrik untuk menyalakan starter, sistem pengapian, lampu, dan aksesori. Aki kendaraan ringan umumnya bertegangan <strong>12 Volt</strong>.
+                </p>
+                <div class="info-points">
+                  <h3 class="points-title">Fungsi utama:</h3>
+                  <ul class="points-list" id="m1InfoPoints">
+                    <li>Menyuplai arus besar ke motor starter saat mesin dihidupkan.</li>
+                    <li>Menyuplai listrik ke beban saat mesin mati/putaran rendah.</li>
+                    <li>Menstabilkan tegangan sistem kelistrikan kendaraan.</li>
+                  </ul>
+                </div>
+                <div class="info-note" id="m1InfoNote">
+                  <span class="note-icon" aria-hidden="true">&#128161;</span>
+                  <p><strong>Ingat:</strong> Saat mesin sudah hidup, alternator mengambil alih suplai listrik dan mengisi kembali aki.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <!-- ==================== END MODULE 1 ==================== -->        <!-- ==================== MODULE 2 ==================== -->
+        <section class="module bk" id="module-2" data-module="2">
+          <details class="module-intro bk-intro">
+            <summary>Tujuan pembelajaran</summary>
+            <p class="intro-lead"><strong>Tujuan:</strong> Mengenal konstruksi baterai lead-acid 12V. Pilih bagian pada foto aki potongan untuk melihat nama dan fungsinya.</p>
+          </details>
+
+          <div class="bk-bench" id="m2Foto">
+            <div class="bk-stage">
+              <div class="bk-head">
+                <h2 class="bk-title">Aki Potongan Lead-Acid 12V</h2>
+                <button class="bk-chip" type="button" id="m2Reset">Reset sorotan</button>
+              </div>
+              <div class="bk-photo" id="m2Main"></div>
+              <div class="bk-chips" role="group" aria-label="Pilih komponen aki">
+                <button type="button" class="bk-chip" data-bpart="terminal" aria-pressed="false">Terminal</button>
+                <button type="button" class="bk-chip" data-bpart="vent" aria-pressed="false">Tutup &amp; ventilasi</button>
+                <button type="button" class="bk-chip" data-bpart="cells" aria-pressed="false">Sel</button>
+                <button type="button" class="bk-chip" data-bpart="plates" aria-pressed="false">Pelat</button>
+                <button type="button" class="bk-chip" data-bpart="separator" aria-pressed="false">Separator</button>
+                <button type="button" class="bk-chip" data-bpart="electrolyte" aria-pressed="false">Elektrolit</button>
+                <button type="button" class="bk-chip" data-bpart="case" aria-pressed="false">Kasing</button>
+              </div>
+            </div>
+            <aside class="bk-panel bk-sheet" id="m2InfoCard">
+              <button type="button" class="bk-sheet-close" aria-label="Tutup penjelasan">&times;</button>
+              <p class="bk-eyebrow">Detail komponen</p>
+              <h2 class="bk-title" id="m2InfoTitle">Kasing Baterai</h2>
+              <span class="bk-tag" id="m2InfoTag">Konstruksi</span>
+              <div class="bk-photo bk-detail" id="m2Detail" hidden></div>
+              <div class="info-body">
+                <p class="info-text" id="m2InfoText">
+                  Kasing (kotak baterai) berfungsi sebagai wadah semua komponen internal dan elektrolit. Biasanya terbuat dari plastik tahan asam (PP) yang kuat, ringan, dan tidak menghantarkan listrik.
+                </p>
+                <div class="info-points">
+                  <h3 class="points-title">Poin penting:</h3>
+                  <ul class="points-list" id="m2InfoPoints">
+                    <li>Melindungi pelat dan elektrolit dari benturan/kebocoran.</li>
+                    <li>Menahan sifat korosif asam sulfat.</li>
+                    <li>Memiliki sekat untuk membentuk ruang sel.</li>
+                  </ul>
+                </div>
+                <div class="info-note" id="m2InfoNote">
+                  <span class="note-icon" aria-hidden="true">&#128269;</span>
+                  <p><strong>Catatan servis:</strong> Periksa kasing dari retak atau bocor. Kebocoran elektrolit berbahaya dan dapat merusak komponen sekitar.</p>
+                </div>
+              </div>
+              <p class="bk-facts">6 sel × 2V = 12V (tipe umum: Pb-Acid)</p>
+            </aside>
+          </div>
+
+          <div class="bk-bench" id="m2TypeCard">
+            <div class="bk-stage">
+              <div class="bk-head">
+                <h2 class="bk-title">Aki Basah, MF, dan AGM/EFB</h2>
+                <div class="bk-chips" id="m2ViewBar" role="group" aria-label="Sudut foto">
+                  <button type="button" class="bk-chip active" data-view="depan" aria-pressed="true">Depan</button>
+                  <button type="button" class="bk-chip" data-view="atas" aria-pressed="false">Atas</button>
+                </div>
+              </div>
+              <div class="bk-chips" id="batteryTypeBar" role="group" aria-label="Pilih tipe aki">
+                <button class="bk-chip scenario-btn active" type="button" data-btype="wet">Aki Basah (Konvensional)</button>
+                <button class="bk-chip scenario-btn" type="button" data-btype="mf">Aki MF (Maintenance Free)</button>
+                <button class="bk-chip scenario-btn" type="button" data-btype="agm">AGM / EFB (Start-Stop)</button>
+              </div>
+              <div class="bk-photo" id="m2TypePhoto"></div>
+              <div class="m2-type-table-wrap">
+                <table class="diag-table type-compare-table hl-wet" id="m2TypeTable">
+                  <thead>
+                    <tr><th>Aspek</th><th>Basah</th><th>MF</th><th>AGM/EFB</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Elektrolit</th><td>Cair (H₂SO₄ + air)</td><td>Cair (terikat lebih baik)</td><td>Diserap kain kaca (AGM) / elektrolit cair (EFB)</td></tr>
+                    <tr><th>Lubang sel / tutup</th><td>Bisa dibuka untuk servis</td><td>Tertutup rapat (sealed)</td><td>Tertutup rapat (sealed)</td></tr>
+                    <tr><th>Tambah air aki</th><td>Perlu, berkala</td><td>Tidak perlu / tidak disarankan</td><td>Tidak bisa (tertutup)</td></tr>
+                    <tr><th>Cek hydrometer</th><td>Bisa dilakukan</td><td>Tidak bisa (tutup rapat)</td><td>Tidak bisa (tertutup)</td></tr>
+                    <tr><th>Ketahanan getaran &amp; siklus</th><td>Standar</td><td>Lebih baik dari basah</td><td>Tinggi (cocok start-stop)</td></tr>
+                    <tr><th>Harga relatif</th><td>Paling ekonomis</td><td>Menengah</td><td>Lebih tinggi</td></tr>
+                    <tr><th>Aplikasi umum</th><td>Mobil niaga, motor, kendaraan umum</td><td>Mobil penumpang modern</td><td>Mobil fitur start-stop / beban elektronik tinggi</td></tr>
+                  </tbody>
+                </table>
+                <p class="type-table-hint">Kolom yang disorot menunjukkan tipe aki yang sedang dipilih.</p>
+              </div>
+            </div>
+            <aside class="bk-panel">
+              <span class="bk-tag" id="m2TypeTag">Konvensional</span>
+              <h3 class="bk-title" id="m2TypeTitle">Aki Basah (Konvensional)</h3>
+              <p class="m2-type-desc" id="m2TypeDesc"></p>
+              <ul class="points-list m2-type-points" id="m2TypePoints"></ul>
+              <div class="info-note m2-type-note" id="m2TypeNote"></div>
+            </aside>
+          </div>
+        </section>
+        <!-- ==================== END MODULE 2 ==================== -->
+        <!-- ==================== MODULE 3 ==================== -->
+        <section class="module bk" id="module-3" data-module="3">
+          <details class="module-intro bk-intro">
+            <summary>Tujuan pembelajaran</summary>
+            <p class="intro-lead">Memahami proses <em>discharge</em> (pemakaian) dan <em>charge</em> (pengisian) baterai. Gunakan saklar kunci kontak dan amati arus serta tegangan.</p>
+          </details>
+          <div class="bk-bench m3-bench" id="m3Bench">
+            <div class="bk-stage">
+              <div class="bk-head">
+                <h2 class="bk-title">Rangkaian Starter &amp; Pengisian</h2>
+                <span class="pill" id="m3StatePill">Kunci: OFF</span>
+              </div>
+              <div class="bk-pair m3-pair">
+                <figure><div class="bk-photo" id="simKey"></div><figcaption>Kunci kontak: <strong id="simKeyPos">OFF</strong></figcaption></figure>
+                <figure>
+                  <div class="bk-screen"><div class="bk-photo bk-exact" id="simVoltmeter"></div>
+                    <div class="bk-lcd"><small>DC V</small><span><span id="simVoltValue">12.6</span> V</span></div></div>
+                  <figcaption id="simVoltLabel">Tegangan istirahat</figcaption>
+                </figure>
+              </div>
+              <div class="m3-controls">
+              <div class="m3-keys">
+                <div class="control-group">
+                  <p class="control-label m3-keys-label">Posisi kunci kontak</p>
+                  <div class="key-buttons" id="keyButtons">
+                    <button class="key-btn active" data-key="OFF">OFF</button>
+                    <button class="key-btn" data-key="ACC">ACC</button>
+                    <button class="key-btn" data-key="START">START</button>
+                    <button class="key-btn" data-key="RUN">RUN</button>
+                  </div>
+                </div>
+              </div>
+              <div class="m3-soc">
+                <div class="control-group control-group-soc">
+                  <p class="control-label">State of Charge (SOC): <strong id="socValueLabel">80%</strong></p>
+                  <input type="range" id="socSlider" min="10" max="100" value="80" class="soc-slider" aria-label="State of Charge" />
+                  <div class="soc-scale"><span>10%</span><span>50%</span><span>100%</span></div>
+                </div>
+              </div>
+              </div>
+              <p class="bk-strip"><span class="bk-dot-status" id="simStatusDot"></span> <strong id="simStatusText">Sistem standby</strong> · <span id="simStatusSub">Tidak ada arus besar</span></p>
+              <div class="bk-circuit" id="simRig">
+                <figure class="bk-rig-cell" id="simStarterGear"><div class="bk-photo bk-exact" id="simStarter"></div><div class="bk-spark" id="simCrankEffect"></div><figcaption>Motor starter</figcaption></figure>
+                <figure class="bk-rig-cell" id="simBattCell"><div class="bk-photo bk-exact" id="simBatt"></div><div class="bk-soc"><span id="simSocBar"></span></div><figcaption>Aki 12V</figcaption></figure>
+                <figure class="bk-rig-cell" id="simAltSymbol"><div class="bk-photo bk-exact" id="simAlt"></div><figcaption>Alternator</figcaption></figure>
+                <p class="bk-acc" id="simAccChip">Beban aksesori</p>
+                <svg class="bk-wires" aria-hidden="true">
+                  <path id="simWireStarter" class="bk-wire base"/><path id="simWireAlt" class="bk-wire base"/><path id="simWireAcc" class="bk-wire base"/>
+                  <path id="simFlowDischarge" class="bk-flow" stroke="#F59E0B"/><path id="simFlowCharge" class="bk-flow" stroke="#10B981"/><path id="simFlowAcc" class="bk-flow" stroke="#F59E0B"/>
+                </svg>
+              </div>
+              </div>
+            <aside class="bk-panel">
+              <p class="bk-eyebrow">Apa yang terjadi?</p>
+              <h2 class="bk-title" id="m3InfoTitle">Mode OFF (Standby)</h2>
+              <span class="part-tag" id="m3InfoTag">Standby</span>
+              <div class="info-body">
+                <p class="info-text" id="m3InfoText">
+                  Saat kunci kontak OFF, tidak ada arus besar yang mengalir. Baterai menyimpan energi kimia. Tegangan istirahat aki sehat sekitar <strong>12.6V</strong> (penuh).
+                </p>
+                <div class="info-points">
+                  <h3 class="points-title">Yang perlu dipahami:</h3>
+                  <ul class="points-list" id="m3InfoPoints">
+                    <li>Baterai menyimpan energi dalam bentuk energi kimia.</li>
+                    <li>Tegangan istirahat menunjukkan tingkat muatan (SOC) secara umum.</li>
+                    <li>Beban parasit kecil (jam, alarm) tetap ada pada kendaraan nyata.</li>
+                  </ul>
+                </div>
+                <div class="meter-readout">
+                  <div class="meter-row">
+                    <span class="meter-label">Tegangan</span>
+                    <span class="meter-value" id="m3MeterVolt">12.6 V</span>
+                  </div>
+                  <div class="meter-row">
+                    <span class="meter-label">Arus utama</span>
+                    <span class="meter-value" id="m3MeterAmp">0 A (standby)</span>
+                  </div>
+                  <div class="meter-row">
+                    <span class="meter-label">Kondisi</span>
+                    <span class="meter-value" id="m3MeterCond"><span class="cond-badge cond-good">Normal</span></span>
+                  </div>
+                </div>
+                <div class="info-note" id="m3InfoNote">
+                  <span class="note-icon" aria-hidden="true">&#9889;</span>
+                  <p><strong>Konsep:</strong> Baterai mengubah energi kimia ⇄ energi listrik melalui reaksi antara pelat Pb/PbO₂ dan elektrolit asam sulfat.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <!-- ==================== END MODULE 3 ==================== -->
+        <!-- ==================== MODULE 4 ==================== -->
+        <section class="module bk" id="module-4" data-module="4">
+          <details class="module-intro bk-intro">
+            <summary>Tujuan pembelajaran</summary>
+            <p class="intro-lead"><strong>Tujuan:</strong> Mengenali kondisi baterai melalui pemeriksaan visual, pengukuran tegangan (multimeter), berat jenis (hydrometer), uji beban (load test), uji arus bocor, lalu menyusun diagnosis melalui studi kasus bengkel.</p>
+          </details>
+          <div class="bk-tabs" id="m4Tabs" role="tablist" aria-label="Alat pemeriksaan">
+            <button type="button" role="tab" class="bk-tab" id="tab-kondisi" data-tab="kondisi" aria-controls="panel-kondisi" aria-selected="true" tabindex="0">Kondisi Aki</button>
+            <button type="button" role="tab" class="bk-tab" id="tab-mm" data-tab="mm" aria-controls="panel-mm" aria-selected="false" tabindex="-1">Multimeter</button>
+            <button type="button" role="tab" class="bk-tab" id="tab-hydro" data-tab="hydro" aria-controls="panel-hydro" aria-selected="false" tabindex="-1">Hydrometer</button>
+            <button type="button" role="tab" class="bk-tab" id="tab-lt" data-tab="lt" aria-controls="panel-lt" aria-selected="false" tabindex="-1">Load Test</button>
+            <button type="button" role="tab" class="bk-tab" id="tab-pd" data-tab="pd" aria-controls="panel-pd" aria-selected="false" tabindex="-1">Arus Bocor</button>
+            <button type="button" role="tab" class="bk-tab" id="tab-kasus" data-tab="kasus" aria-controls="panel-kasus" aria-selected="false" tabindex="-1">Studi Kasus</button>
+          </div>
+          <div role="tabpanel" id="panel-kondisi" aria-labelledby="tab-kondisi">
+            <div class="bk-bench" id="conditionCard">
+              <div class="bk-stage">
+                <div class="bk-head"><h2 class="bk-title">Pemeriksaan visual</h2></div>
+                <div class="scenario-bar" id="scenarioBar">
+                <button class="scenario-btn active" data-scenario="normal">Normal</button>
+                <button class="scenario-btn" data-scenario="weak">Aki Lemah</button>
+                <button class="scenario-btn" data-scenario="corrosion">Korosi Terminal</button>
+                <button class="scenario-btn" data-scenario="lowfluid">Elektrolit Kurang</button>
+              </div>
+                <div class="bk-pair">
+                  <figure><div class="bk-photo" id="diagTerminal"></div><figcaption>Terminal</figcaption></figure>
+                  <figure><div class="bk-photo" id="diagLevel"></div><figcaption>Level elektrolit</figcaption></figure>
+                </div>
+                <p class="bk-strip"><strong id="diagVolt">12.6 V</strong> <span id="diagStatusText"></span></p>
+              </div>
+              <aside class="bk-panel">
+                <p class="bk-eyebrow">Hasil pemeriksaan</p>
+                <h2 class="bk-title" id="m4InfoTitle">Kondisi Normal</h2><span class="part-tag tag-green" id="m4InfoTag">Normal</span>
+<div class="info-body">
+                <p class="info-text" id="m4InfoText">Aki dalam kondisi baik. Tegangan istirahat sekitar 12,6V menunjukkan aki terisi penuh. Terminal bersih dan level elektrolit (pada aki basah) berada pada batas normal.</p>
+                <div class="diag-table-wrap">
+                  <table class="diag-table">
+                    <tbody>
+                      <tr><th>Gejala</th><td id="m4Gejala">Starter kuat, lampu terang, tegangan stabil.</td></tr>
+                      <tr><th>Kemungkinan penyebab</th><td id="m4Penyebab">Aki sehat, sistem pengisian bekerja baik.</td></tr>
+                      <tr><th>Tindakan</th><td id="m4Tindakan">Lakukan pemeriksaan berkala; jaga kebersihan terminal.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="info-note">
+                  <span class="note-icon" aria-hidden="true">&#128295;</span>
+                  <p><strong>Acuan umum tegangan (istirahat):</strong> ~12.6V = penuh, ~12.4V = ~75%, ~12.2V = ~50%, &lt;=12.0V = lemah/kosong (perlu dicek lebih lanjut).</p>
+                </div>
+              </div>
+              </aside>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
+            <div class="bk-bench" id="multimeterCard">
+              <div class="bk-stage">
+                <div class="bk-head"><h2 class="bk-title">Multimeter Digital (DC Volt)</h2></div>
+                <div class="mm-controls">
+                <div class="mm-control-row">
+                  <span class="mm-control-label">1. Kondisi aki:</span>
+                  <div class="scenario-bar compact-bar" id="mmCondBtns">
+                    <button type="button" class="scenario-btn active" data-mmcond="normal">Aki Normal</button>
+                    <button type="button" class="scenario-btn" data-mmcond="weak">Aki Lemah</button>
+                    <button type="button" class="scenario-btn" data-mmcond="corrosion">Terminal Korosi</button>
+                  </div>
+                </div>
+                <div class="mm-control-row">
+                  <span class="mm-control-label">2. Posisi kunci:</span>
+                  <div class="scenario-bar compact-bar" id="mmLoadBtns">
+                    <button type="button" class="scenario-btn active" data-mmload="OFF">OFF (Istirahat)</button>
+                    <button type="button" class="scenario-btn" data-mmload="START">START (Cranking)</button>
+                    <button type="button" class="scenario-btn" data-mmload="RUN">RUN (Pengisian)</button>
+                  </div>
+                </div>
+                <div class="mm-control-row">
+                  <span class="mm-control-label">3. Pasang probe:</span>
+                  <div class="scenario-bar compact-bar" id="mmProbeBtns">
+                    <button type="button" class="scenario-btn active" data-mmprobe="correct">Benar: (+) ke (+), (-) ke (-)</button>
+                    <button type="button" class="scenario-btn" data-mmprobe="reverse">Terbalik</button>
+                    <button type="button" class="scenario-btn" data-mmprobe="loose">Probe Lepas</button>
+                  </div>
+                </div>
+              </div>
+                <div class="bk-rig" id="mmRig">
+                  <div class="bk-rig-cell">
+                    <div class="bk-photo bk-exact" id="mmBatt"></div>
+                    <span class="bk-term" id="mmTermPos">+</span><span class="bk-term" id="mmTermNeg">−</span>
+                    <div class="bk-inset" id="mmInset" hidden></div>
+                  </div>
+                  <div class="bk-rig-cell">
+                    <div class="bk-screen"><div class="bk-photo bk-exact" id="mmMeter"></div>
+                    <div class="bk-lcd" id="mmLcdBg"><small id="mmScreenMode">DC V</small><span id="mmScreenVal">12.66</span><small id="mmScreenUnit">V</small></div></div>
+                  </div>
+                  <svg class="bk-wires" aria-hidden="true"><path id="mmWireRed" class="bk-wire red"/><path id="mmWireBlk" class="bk-wire blk"/></svg>
+                  <button type="button" class="bk-probe" id="mmProbeRed" aria-label="Probe merah. Seret ke terminal, atau pakai tombol pasang probe."></button>
+                  <button type="button" class="bk-probe blk" id="mmProbeBlk" aria-label="Probe hitam. Seret ke terminal, atau pakai tombol pasang probe."></button>
+                </div>
+                <p class="bk-strip"><span id="mmSvgCondLabel">Kondisi: Normal</span> · Kunci <strong id="mmLoadText">OFF</strong> · <span id="mmLoadSub">Arus: ~0 A</span></p>
+              </div>
+              <aside class="bk-panel">
+                <p class="bk-eyebrow">Alat ukur 1</p>
+                <span class="part-tag tag-blue" id="mmModeBadge">DC Volt</span>
+<div class="mm-result-box">
+                <div class="mm-result-top">
+                  <div class="mm-big-readout">
+                    <span class="mm-big-label">Pembacaan Layar</span>
+                    <strong id="mmResultBadge">12,66 V</strong>
+                  </div>
+                  <span class="part-tag tag-green" id="mmStatusTag">Tegangan Normal</span>
+                </div>
+                <p class="mm-explain" id="mmExplain">Tegangan istirahat 12,66 V menunjukkan aki dalam keadaan terisi penuh (SOC ±100%).</p>
+                <div class="mm-actions">
+                  <button type="button" class="btn btn-secondary btn-small" id="btnMmNarr">Bacakan Hasil Ukur</button>
+                  <span class="mm-tip-mini">Ambang START normal: umumnya &ge; 9,6 V &bull; Pengisian RUN normal: 13,8–14,4 V</span>
+                </div>
+              </div>
+              </aside>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-hydro" aria-labelledby="tab-hydro" hidden>
+            <div class="bk-bench" id="hydrometerCard">
+              <div class="bk-stage">
+                <div class="bk-head"><h2 class="bk-title">Hydrometer (Berat Jenis)</h2></div>
+                <div class="mm-controls">
+                <div class="mm-control-row">
+                  <span class="mm-control-label">Jenis aki:</span>
+                  <div class="scenario-bar compact-bar" id="hydroTypeBtns">
+                    <button type="button" class="scenario-btn active" data-hydrotype="wet">Aki Basah</button>
+                    <button type="button" class="scenario-btn" data-hydrotype="mf">Aki MF</button>
+                  </div>
+                </div>
+                <div class="mm-control-row">
+                  <span class="mm-control-label">Kondisi:</span>
+                  <div class="scenario-bar compact-bar hydro-cond-bar" id="hydroCondBtns">
+                    <button type="button" class="scenario-btn active" data-hydrocond="full">Penuh</button>
+                    <button type="button" class="scenario-btn" data-hydrocond="mid">50%</button>
+                    <button type="button" class="scenario-btn" data-hydrocond="low">Lemah</button>
+                    <button type="button" class="scenario-btn" data-hydrocond="lowfluid">Cairan Kurang</button>
+                  </div>
+                </div>
+              </div>
+                <div class="bk-pair">
+                  <figure><div class="bk-screen"><div class="bk-photo bk-exact" id="hydroTool"></div><span class="bk-mark" id="hydroMark" aria-hidden="true"></span><output class="bk-sg" id="hydroBigSg">1,265</output></div><figcaption>Hydrometer (angka SG berupa label)</figcaption></figure>
+                  <figure><div class="bk-photo" id="hydroCell"></div><figcaption id="hydroCellCap">Level elektrolit</figcaption></figure>
+                </div>
+                <p class="bk-block" id="hydroBlockSign" hidden>Aki MF tertutup rapat: hydrometer tidak bisa dipakai.</p>
+              </div>
+              <aside class="bk-panel">
+                <p class="bk-eyebrow">Alat ukur 2</p>
+                <span class="part-tag tag-green" id="hydroStatusTag">Bisa Diukur</span>
+<div class="hydro-result-box">
+                <div class="hydro-metrics">
+                  <div class="hydro-metric">
+                    <span>SG Terbaca</span>
+                    <strong id="hydroSg">1,265</strong>
+                  </div>
+                  <div class="hydro-metric">
+                    <span>Estimasi Muatan (SOC)</span>
+                    <strong id="hydroSoc">±100%</strong>
+                  </div>
+                </div>
+                <p class="mm-explain" id="hydroExplain">Berat jenis elektrolit 1,265 menunjukkan sel dalam keadaan terisi penuh (SOC ±100%) dengan level cairan normal.</p>
+                <div class="mm-actions">
+                  <button type="button" class="btn btn-secondary btn-small" id="btnHydroNarr">Bacakan Hasil SG</button>
+                  <span class="mm-tip-mini">Tambahkan <strong>air suling (air aki)</strong>, bukan air zuur</span>
+                </div>
+              </div>
+              </aside>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-lt" aria-labelledby="tab-lt" hidden>
+            <div class="bk-bench" id="loadTestCard">
+              <div class="bk-stage">
+                <div class="bk-head"><h2 class="bk-title">Uji Beban Aki (Load Test / CCA)</h2></div>
+                <div class="mm-controls">
+                <div class="mm-control-row">
+                  <span class="mm-control-label">Pilih kondisi internal aki untuk disimulasikan:</span>
+                  <div class="scenario-bar compact-bar" id="ltCondBtns">
+                    <button type="button" class="scenario-btn active" data-ltcond="good">Aki Baik (SOH ±100%)</button>
+                    <button type="button" class="scenario-btn" data-ltcond="weak">Aki Lemah / Sulfatasi</button>
+                    <button type="button" class="scenario-btn" data-ltcond="bad">Rusak / Sel Mati</button>
+                  </div>
+                </div>
+                <div class="lt-action-row">
+                  <button type="button" class="btn btn-primary btn-small" id="btnLoadTestStart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>Mulai Load Test (Beban 300 A)</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-small" id="btnLoadTestReset">Reset Grafik</button>
+                </div>
+              </div>
+                <div class="bk-pair">
+                  <figure><div class="bk-screen"><div class="bk-photo bk-exact" id="ltTool"></div><div class="bk-heat" id="ltHeatGlow"></div>
+                    <div class="bk-lcd" id="ltLcd"><span id="ltVoltVal">12,66 V</span><small><span id="ltTimeVal">0,0 dtk</span> · <span id="ltAmpLabel">Beban: 0 A</span></small></div></div>
+                    <figcaption>Load tester — <span id="ltSvgBattSub">600 CCA</span></figcaption></figure>
+                  <figure><svg id="ltSvg" class="bk-chart" viewBox="168 70 298 208" role="img" aria-label="Grafik tegangan terhadap waktu saat uji beban"><rect x="168" y="70" width="298" height="208" rx="10" fill="#FFFFFF"/>
+                  <!-- Grid grafik -->
+                  <g stroke="#F1F5F9" stroke-width="1.5">
+                    <line x1="198" x2="446" y1="82" y2="82"/>
+                    <line x1="198" x2="446" y1="114.5" y2="114.5"/>
+                    <line x1="198" x2="446" y1="147" y2="147"/>
+                    <line x1="198" x2="446" y1="179.5" y2="179.5"/>
+                    <line x1="198" x2="446" y1="212" y2="212"/>
+                  </g>
+                  <g font-size="8.5" fill="#64748B" font-weight="700" text-anchor="end">
+                    <text x="192" y="85">14V</text>
+                    <text x="192" y="117.5">12V</text>
+                    <text x="192" y="150">10V</text>
+                    <text x="192" y="182.5">8V</text>
+                    <text x="192" y="215">6V</text>
+                  </g>
+                  <!-- Ambang minimum 9,6 V -->
+                  <line x1="198" x2="446" y1="153.5" y2="153.5" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+                  <rect x="203" y="137" width="66" height="13" rx="3" fill="#FEF2F2" opacity="0.95"/>
+                  <text x="236" y="146.5" text-anchor="middle" font-size="8" font-weight="800" fill="#DC2626">Batas 9,6 V</text>
+
+                  <!-- Sumbu X -->
+                  <line x1="198" x2="446" y1="212" y2="212" stroke="#94A3B8" stroke-width="1.5"/>
+                  <line x1="198" x2="198" y1="82" y2="212" stroke="#94A3B8" stroke-width="1.5"/>
+                  <g font-size="8.5" fill="#64748B" font-weight="600" text-anchor="middle">
+                    <text x="198" y="226">0</text>
+                    <text x="247.6" y="226">2</text>
+                    <text x="297.2" y="226">4</text>
+                    <text x="346.8" y="226">6</text>
+                    <text x="396.4" y="226">8</text>
+                    <text x="446" y="226">10 dtk</text>
+                  </g>
+
+                  <!-- Kurva hasil -->
+                  <line id="ltCursorLine" x1="198" x2="198" y1="82" y2="212" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="3 3" opacity="0"/>
+                  <path id="ltChartPath" d="M198 103.8" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle id="ltChartDot" cx="198" cy="103.8" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+
+                  <text id="ltChartNote" x="180" y="248" font-size="9.5" font-weight="600" fill="#64748B">Tekan Mulai Load Test untuk memberi beban 300 A selama 10 detik.</text>
+                  <text id="ltMinLabel" x="180" y="265" font-size="9.5" font-weight="700" fill="#334155">Tegangan minimum tercatat: —</text>
+                </svg><figcaption>Grafik tegangan vs waktu</figcaption></figure>
+                </div>
+              </div>
+              <aside class="bk-panel">
+                <p class="bk-eyebrow">Alat uji 3</p>
+                <span class="part-tag tag-blue" id="ltStatusTag">Siap Menguji</span>
+<div class="mm-result-box">
+                <p class="mm-explain" id="ltExplain" style="margin-top:0">Pengukuran tegangan istirahat saja tidak menjamin aki kuat. Load tester membebani aki dengan arus besar (umumnya setengah CCA atau ±3× kapasitas Ah, di sini disimulasikan 300 A) selama 10–15 detik. Aki baik mampu mempertahankan tegangan minimal di atas 9,6 V.</p>
+                <p class="mm-explain"><strong>Keterangan:</strong> 600 CCA dan beban 300 A adalah nilai contoh untuk simulasi. Aki 45 Ah umumnya memiliki CCA sekitar 330–450 A, jadi pada aki asli tentukan beban uji dari CCA di label aki (umumnya setengahnya).</p>
+                <div class="mm-actions">
+                  <button type="button" class="btn btn-secondary btn-small" id="btnLtNarr">Bacakan Hasil Load Test</button>
+                  <span class="mm-tip-mini">Simulasi 10 detik dipercepat (±4 dtk nyata)</span>
+                </div>
+              </div>
+              </aside>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-pd" aria-labelledby="tab-pd" hidden>
+            <div class="bk-bench" id="drainTestCard">
+              <div class="bk-stage">
+                <div class="bk-head"><h2 class="bk-title">Uji Arus Bocor (multimeter seri, mode DCA)</h2></div>
+                <div class="mm-controls">
+                <div class="mm-control-row">
+                  <span class="mm-control-label">1. Sumber konsumsi arus mobil:</span>
+                  <div class="scenario-bar compact-bar" id="pdCondBtns">
+                    <button type="button" class="scenario-btn active" data-pdcond="normal">Standby Normal</button>
+                    <button type="button" class="scenario-btn" data-pdcond="lamp">Lampu Kabin/Bagasi</button>
+                    <button type="button" class="scenario-btn" data-pdcond="radio">Head Unit Tak Tidur</button>
+                    <button type="button" class="scenario-btn" data-pdcond="relay">Relay Macet</button>
+                  </div>
+                </div>
+                <div class="mm-control-row">
+                  <span class="mm-control-label">2. Posisi kunci (uji arus bocor dilakukan saat OFF &amp; pintu tertutup):</span>
+                  <div class="scenario-bar compact-bar" id="pdKeyBtns">
+                    <button type="button" class="scenario-btn active" data-pdkey="OFF">Kunci OFF</button>
+                    <button type="button" class="scenario-btn" data-pdkey="ON">Kunci ON (Beban Nyala)</button>
+                  </div>
+                </div>
+                <div class="pd-action-row">
+                  <button type="button" class="btn btn-ghost btn-small pd-trap-btn" id="btnPdStartTrap" title="Simulasi kesalahan fatal saat mengukur arus seri">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Salah Prosedur: Tekan START!</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-small" id="btnPdFuseFix" style="display:none">Ganti Sekring &amp; Lepas Alat</button>
+                </div>
+              </div>
+                <div class="bk-rig bk-rig-3" id="pdRig">
+                  <div class="bk-rig-cell"><div class="bk-photo bk-exact" id="pdBatt"></div></div>
+                  <div class="bk-rig-cell">
+                    <div class="bk-screen"><div class="bk-photo bk-exact" id="pdMeter"></div>
+                    <div class="bk-lcd" id="pdLcdBg"><small>DC A</small><span id="pdScreenVal">28</span><small id="pdScreenUnit">mA</small></div></div>
+                    <div class="bk-spark" id="pdSurgeSpark"></div>
+                  </div>
+                  <div class="bk-rig-cell"><div class="bk-photo bk-exact" id="pdFuse"></div><p class="bk-cap" id="pdFuseCapText">SEKRING 10A</p></div>
+                  <svg class="bk-wires" aria-hidden="true">
+                    <path id="pdWireRed" class="bk-wire red"/><path id="pdWireBlk" class="bk-wire blk"/>
+                    <path id="pdFlowWire1" class="bk-flow"/><path id="pdFlowWire2" class="bk-flow"/>
+                  </svg>
+                </div>
+                <p class="bk-strip"><strong id="pdBattSub">Kunci OFF</strong> · <span id="pdLoadLabel">Modul Tidur</span> · <span id="pdLoadCurrent">ECU + Alarm</span></p>
+              </div>
+              <aside class="bk-panel">
+                <p class="bk-eyebrow">Alat uji 4</p>
+                <span class="part-tag tag-green" id="pdStatusTag">Normal (&le;50 mA)</span>
+<div class="mm-result-box">
+                <p class="mm-explain" id="pdExplain" style="margin-top:0">Arus bocor 28 mA tergolong normal untuk kendaraan modern (batas aman umumnya &lt; 50 mA setelah modul tidur). Arus ini dipakai oleh memori ECU, alarm, dan jam. Aki akan aman meski mobil diparkir berhari-hari.</p>
+                <div class="info-note pd-note">
+                  <span class="note-icon" aria-hidden="true">&#9888;&#65039;</span>
+                  <p id="pdProcedureNote"><strong>Prosedur benar:</strong> Kunci OFF, semua pintu tertutup, pasang multimeter seri pada kabel negatif, tunggu modul tidur. Sebelum menghidupkan starter, <strong>wajib lepas multimeter</strong> dan pasang kembali kabel aki secara langsung!</p>
+                </div>
+                <div class="mm-actions">
+                  <button type="button" class="btn btn-secondary btn-small" id="btnPdNarr">Bacakan Hasil Arus Bocor</button>
+                </div>
+              </div>
+              </aside>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-kasus" aria-labelledby="tab-kasus" hidden>
+          <div class="case-card bk-paper" id="caseStudyCard">
+            <div class="card-header">
+              <div>
+                <p class="card-eyebrow">STUDI KASUS BENGKEL</p>
+                <h2 class="card-title">Simulasi Diagnosis: Temukan Penyebab Keluhan</h2>
+                <p class="card-sub">Baca keluhan pelanggan dan data pemeriksaan, lalu tentukan diagnosis serta tindakan servis yang tepat</p>
+              </div>
+              <span class="quiz-score" id="caseScoreBadge">Kasus tuntas: 0/4</span>
+            </div>
+
+            <div class="scenario-bar case-tab-bar" id="caseTabBar" role="tablist" aria-label="Pilihan studi kasus"></div>
+
+            <div class="case-layout">
+              <div class="case-brief">
+                <div class="case-brief-head">
+                  <span class="part-tag tag-amber" id="caseVehicle">Data Kendaraan</span>
+                  <button type="button" class="btn btn-ghost btn-small" id="btnCaseNarr">Bacakan Kasus</button>
+                </div>
+                <h3 class="case-title" id="caseTitle">Memuat kasus...</h3>
+                <div class="case-complaint">
+                  <span class="case-label">Keluhan Pelanggan</span>
+                  <p id="caseGejala"></p>
+                </div>
+                <span class="case-label">Hasil Pemeriksaan Awal</span>
+                <div class="diag-table-wrap case-data-wrap">
+                  <table class="diag-table case-table">
+                    <tbody id="caseDataRows"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="case-work">
+                <span class="case-label">Pilih Diagnosis &amp; Tindakan yang Paling Tepat</span>
+                <div class="case-options" id="caseOptions"></div>
+                <div class="case-actions">
+                  <button type="button" class="btn btn-primary" id="btnCaseCheck">Periksa Diagnosis</button>
+                  <div class="case-nav-btns">
+                    <button type="button" class="btn btn-ghost btn-small" id="btnCasePrev">&#8592; Sebelumnya</button>
+                    <button type="button" class="btn btn-ghost btn-small" id="btnCaseNext">Berikutnya &#8594;</button>
+                    <button type="button" class="btn btn-ghost btn-small" id="btnCaseReset" title="Kosongkan jawaban & status tuntas studi kasus untuk dikerjakan ulang (skor terbaik tetap tersimpan)">Ulangi Kasus</button>
+                  </div>
+                </div>
+                <div class="case-feedback" id="caseFeedback" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <!-- ==================== END MODULE 4 ==================== -->
+
+        <!-- ==================== MODULE 5 ==================== -->
+        <section class="module bk" id="module-5" data-module="5">
+          <details class="module-intro bk-intro">
+            <summary>Tujuan pembelajaran</summary>
+            <p class="intro-lead"><strong>Tujuan:</strong> Menerapkan prosedur keselamatan kerja (K3) saat melepas/memasang aki, memahami risiko kesalahan kerja, lalu mengevaluasi pemahaman melalui kuis dan mencetak laporan hasil belajar.</p>
+          </details>
+
+          <div class="bk-tabs" id="m5Tabs" role="tablist" aria-label="Bagian modul K3 dan evaluasi">
+            <button type="button" role="tab" class="bk-tab" id="m5tab-urutan" data-tab="urutan" aria-controls="m5panel-urutan" aria-selected="true" tabindex="0">Urutan &amp; APD</button>
+            <button type="button" role="tab" class="bk-tab" id="m5tab-sim" data-tab="sim" aria-controls="m5panel-sim" aria-selected="false" tabindex="-1">Simulasi K3</button>
+            <button type="button" role="tab" class="bk-tab" id="m5tab-kuis" data-tab="kuis" aria-controls="m5panel-kuis" aria-selected="false" tabindex="-1">Kuis</button>
+            <button type="button" role="tab" class="bk-tab" id="m5tab-laporan" data-tab="laporan" aria-controls="m5panel-laporan" aria-selected="false" tabindex="-1">Laporan</button>
+          </div>
+          <div role="tabpanel" id="m5panel-urutan" aria-labelledby="m5tab-urutan">
+          <div class="bk-paper">
+              <div class="card-header">
+                <div>
+                  <p class="card-eyebrow">K3 PROSEDUR</p>
+                  <h2 class="card-title">Urutan Lepas &amp; Pasang Terminal</h2>
+                  <p class="card-sub">Klik langkah sesuai urutan yang benar</p>
+                </div>
+                <button class="btn btn-ghost btn-small" id="m5ResetOrder">Reset urutan</button>
+              </div>
+              <div class="order-grid">
+                <div class="order-panel">
+                  <h3 class="order-title"><span class="order-icon order-icon-red">-</span> Melepas Aki</h3>
+                  <p class="order-hint">Klik langkah dari urutan pertama sampai terakhir.</p>
+                  <div class="order-slots" id="orderRemoveSlots">
+                    <div class="order-slot" data-slot="1"><span class="slot-num">1</span><span class="slot-text">Pilih langkah...</span></div>
+                    <div class="order-slot" data-slot="2"><span class="slot-num">2</span><span class="slot-text">Pilih langkah...</span></div>
+                    <div class="order-slot" data-slot="3"><span class="slot-num">3</span><span class="slot-text">Pilih langkah...</span></div>
+                  </div>
+                  <div class="order-pool" id="orderRemovePool">
+                    <button class="order-chip" data-group="remove" data-step="neg">Lepas terminal negatif (-) terlebih dahulu</button>
+                    <button class="order-chip" data-group="remove" data-step="off">Matikan kunci kontak &amp; pastikan beban off</button>
+                    <button class="order-chip" data-group="remove" data-step="pos">Lepas terminal positif (+)</button>
+                  </div>
+                  <div class="order-feedback" id="orderRemoveFeedback" aria-live="polite"></div>
+                  <div class="bk-pair bk-steps" id="orderRemovePhotos" hidden><figure><div class="bk-photo" id="k3RemoveNeg"></div><figcaption>1. Lepas (−)</figcaption></figure><figure><div class="bk-photo" id="k3RemovePos"></div><figcaption>2. Lepas (+)</figcaption></figure></div>
+                </div>
+                <div class="order-panel">
+                  <h3 class="order-title"><span class="order-icon order-icon-green">+</span> Memasang Aki</h3>
+                  <p class="order-hint">Klik langkah dari urutan pertama sampai terakhir.</p>
+                  <div class="order-slots" id="orderInstallSlots">
+                    <div class="order-slot" data-slot="1"><span class="slot-num">1</span><span class="slot-text">Pilih langkah...</span></div>
+                    <div class="order-slot" data-slot="2"><span class="slot-num">2</span><span class="slot-text">Pilih langkah...</span></div>
+                    <div class="order-slot" data-slot="3"><span class="slot-num">3</span><span class="slot-text">Pilih langkah...</span></div>
+                  </div>
+                  <div class="order-pool" id="orderInstallPool">
+                    <button class="order-chip" data-group="install" data-step="neg">Pasang terminal negatif (-) terakhir</button>
+                    <button class="order-chip" data-group="install" data-step="pos">Pasang terminal positif (+) terlebih dahulu</button>
+                    <button class="order-chip" data-group="install" data-step="check">Pastikan kunci OFF &amp; terminal bersih/kencang</button>
+                  </div>
+                  <div class="order-feedback" id="orderInstallFeedback" aria-live="polite"></div>
+                  <div class="bk-pair bk-steps" id="orderInstallPhotos" hidden><figure><div class="bk-photo" id="k3InstallPos"></div><figcaption>1. Pasang (+)</figcaption></figure><figure><div class="bk-photo" id="k3InstallNeg"></div><figcaption>2. Pasang (−)</figcaption></figure></div>
+                </div>
+              </div>
+              <div class="bk-trio"><figure><div class="bk-photo" id="k3Gloves"></div><figcaption>Sarung tangan tahan asam</figcaption></figure><figure><div class="bk-photo" id="k3Goggles"></div><figcaption>Kacamata pelindung</figcaption></figure><figure><div class="bk-photo" id="k3Tool"></div><figcaption>Kunci pas</figcaption></figure></div>
+              <div class="k3-tips">
+                <div class="k3-tip"><div><strong>APD:</strong> Gunakan sarung tangan dan kacamata pelindung.</div></div>
+                <div class="k3-tip"><div><strong>Percikan api:</strong> Hindari bunga api dekat aki (gas hidrogen dapat terbentuk).</div></div>
+                <div class="k3-tip"><div><strong>Asam:</strong> Elektrolit bersifat korosif. Hindari kontak dengan kulit/mata.</div></div>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="m5panel-sim" aria-labelledby="m5tab-sim" hidden>
+          <div class="bk-bench m5-block" id="k3SimCard">
+            <div class="bk-stage">
+              <div class="bk-head"><h2 class="bk-title">Apa Jadinya Jika Salah Prosedur?</h2></div>
+              <div class="k3-sim-grid" id="k3SimBar">
+                <button type="button" class="scenario-btn active" data-k3sim="safe">Benar: OFF, lepas (-) dulu</button>
+                <button type="button" class="scenario-btn" data-k3sim="posFirst">Salah: Lepas (+) dulu (kunci ON)</button>
+                <button type="button" class="scenario-btn" data-k3sim="toolBridge">Salah: Kunci pas sentuh (+) &amp; (-)</button>
+                <button type="button" class="scenario-btn" data-k3sim="hydrogen">Bahaya: Api dekat gas H₂ aki</button>
+              </div>
+              <div class="bk-k3" id="k3SimStage" data-sim="safe" role="group" aria-label="Simulasi risiko keselamatan kerja pada baterai">
+                <div class="bk-photo bk-exact" id="k3Photo"></div>
+                <p class="k3-key"><span id="k3KeyLamp"></span><span id="k3KeyText">Kunci OFF</span></p>
+                <span class="k3-safe" aria-hidden="true">✓</span>
+                <div class="k3-gas" aria-hidden="true"><i>H₂</i><i>H₂</i><i>H₂</i></div>
+                <div class="k3-cut k3-wrench" id="k3Wrench" data-file="m5-kunci-pas.png" data-label="Kunci pas"></div>
+                <div class="k3-cut k3-lighter" id="k3Lighter" data-file="m5-korek.png" data-label="Korek api"></div>
+                <div class="k3-flame" aria-hidden="true"><img src="assets/foto/m5-api.png" alt=""></div>
+                <div class="bk-spark" id="k3Sparks" aria-hidden="true"></div>
+                <p class="k3-banner" id="k3DangerText"></p>
+              </div>
+              <p class="bk-strip" id="k3BattStateText">Terminal negatif dilepas</p>
+            </div>
+            <aside class="bk-panel">
+              <p class="bk-eyebrow">Simulasi risiko K3</p>
+              <span class="part-tag tag-green" id="k3SimBadge">Aman</span>
+              <div class="k3-result-box">
+                <div class="k3-result-head">
+                  <h3 class="k3-sim-title" id="k3SimTitle">Aman: Pelepasan Negatif Lebih Dulu</h3>
+                  <span class="part-tag tag-green" id="k3SimTag">Sesuai Prosedur</span>
+                </div>
+                <p class="mm-explain" id="k3SimText">Kunci kontak OFF dan terminal negatif (-) dilepas pertama. Sekarang kabel massa sudah terputus, sehingga saat kunci pas melepas terminal positif (+) dan tidak sengaja menyentuh bodi kendaraan, tidak terjadi hubungan singkat.</p>
+                <div class="info-note k3-prevent-note" id="k3SimPrevent">
+                  <span class="note-icon" aria-hidden="true">&#128737;&#65039;</span>
+                  <p><strong>Prinsip:</strong> Selalu matikan kunci kontak dan pastikan beban OFF sebelum bekerja pada aki.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+          </div>
+          <div role="tabpanel" id="m5panel-kuis" aria-labelledby="m5tab-kuis" hidden>
+          <div class="quiz-card m5-block bk-paper">
+            <div class="card-header">
+              <div>
+                <p class="card-eyebrow">EVALUASI</p>
+                <h2 class="card-title">Kuis Evaluasi Pembelajaran</h2>
+                <p class="card-sub" id="quizSubLabel">5 soal dari bank 12 soal untuk mengecek pemahamanmu</p>
+              </div>
+              <div class="quiz-score" id="quizScoreBadge">Skor: 0/5</div>
+            </div>
+            <div class="quiz-toolbar">
+              <label class="toolbar-field" for="quizModeSel">
+                <span>Mode pengerjaan</span>
+                <select id="quizModeSel" class="select-input">
+                  <option value="practice">Latihan (umpan balik langsung)</option>
+                  <option value="exam">Ujian (nilai 0–100 &amp; timer)</option>
+                </select>
+              </label>
+              <label class="toolbar-field" for="quizCountSel">
+                <span>Jumlah soal</span>
+                <select id="quizCountSel" class="select-input">
+                  <option value="5">5 soal</option>
+                  <option value="8">8 soal</option>
+                  <option value="12">12 soal (semua)</option>
+                </select>
+              </label>
+              <label class="toolbar-field" for="quizTimeSel" id="quizTimeField" style="display:none">
+                <span>Waktu pengerjaan</span>
+                <select id="quizTimeSel" class="select-input">
+                  <option value="300">5 menit</option>
+                  <option value="600">10 menit</option>
+                  <option value="0">Tanpa batas waktu</option>
+                </select>
+              </label>
+              <span class="quiz-timer-badge" id="quizTimerBadge" style="display:none" role="timer" aria-live="off">05:00</span>
+              <label class="chk-label" for="quizShuffleChk">
+                <input type="checkbox" id="quizShuffleChk" />
+                <span>Acak soal &amp; pilihan jawaban</span>
+              </label>
+              <button type="button" class="btn btn-secondary btn-small" id="btnShuffleQuiz">Acak Soal Baru</button>
+            </div>
+            <div class="quiz quiz-grid" id="quizContainer">
+              <!-- Quiz rendered by JS -->
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-primary" id="btnCheckQuiz">Periksa Jawaban</button>
+              <button class="btn btn-ghost" id="btnResetQuiz">Ulangi Kuis Ini</button>
+            </div>
+            <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+          </div>
+          </div>
+          <div role="tabpanel" id="m5panel-laporan" aria-labelledby="m5tab-laporan" hidden>
+          <div class="report-card m5-block bk-paper">
+            <div class="report-grid">
+              <div class="report-left">
+                <p class="card-eyebrow">IDENTITAS SISWA</p>
+                <h2 class="card-title">Data Peserta &amp; Laporan Hasil Belajar</h2>
+                <p class="card-sub report-sub">Isi identitas di bawah ini untuk dicantumkan pada laporan cetak / PDF yang diserahkan kepada guru.</p>
+                <div class="stu-form">
+                  <label class="stu-field stu-field-wide" for="stuName">
+                    <span>Nama Lengkap</span>
+                    <input type="text" id="stuName" class="form-input" placeholder="Contoh: Budi Santoso" autocomplete="name" maxlength="60" />
+                  </label>
+                  <label class="stu-field" for="stuClass">
+                    <span>Kelas</span>
+                    <input type="text" id="stuClass" class="form-input" list="stuClassList" placeholder="XI TKR 1" maxlength="20" />
+                    <datalist id="stuClassList">
+                      <option value="XI TKR 1"></option>
+                      <option value="XI TKR 2"></option>
+                      <option value="XI TKR 3"></option>
+                      <option value="XI TSM 1"></option>
+                    </datalist>
+                  </label>
+                  <label class="stu-field" for="stuNo">
+                    <span>No. Absen</span>
+                    <input type="text" id="stuNo" class="form-input" placeholder="07" inputmode="numeric" maxlength="4" />
+                  </label>
+                </div>
+                <p class="stu-save-status" id="stuSaveStatus">Identitas tersimpan otomatis di browser ini.</p>
+                <div class="report-actions">
+                  <button type="button" class="btn btn-primary" id="btnPrintReport">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Cetak / Simpan PDF</span>
+                  </button>
+                  <span class="print-hint">Pada dialog printer, pilih <em>Save as PDF</em> untuk menyimpan file.</span>
+                </div>
+              </div>
+              <div class="report-right">
+                <p class="card-eyebrow">RINGKASAN HASIL BELAJAR</p>
+                <h2 class="card-title">Capaian Pembelajaran</h2>
+                <div class="diag-table-wrap summary-wrap">
+                  <table class="diag-table summary-table">
+                    <tbody>
+                      <tr>
+                        <th>Modul Dikunjungi</th>
+                        <td>
+                          <div class="sum-module-row">
+                            <span id="sumModules">1 dari 5 modul</span>
+                            <div class="sum-mini-bar"><div id="sumModulesBar" style="width: 20%"></div></div>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr><th>Skor Kuis Latihan Terakhir</th><td id="sumQuiz">Belum dikerjakan</td></tr>
+                      <tr><th>Nilai Ujian (Skala 100)</th><td id="sumExam">Belum mengikuti ujian</td></tr>
+                      <tr><th>Tugas Praktikum (Panduan)</th><td id="sumGuide">0 dari 20 tugas selesai</td></tr>
+                      <tr><th>Studi Kasus Diagnosis</th><td id="sumCases">0 dari 4 kasus tuntas</td></tr>
+                      <tr><th>Praktik Urutan K3</th><td id="sumOrder">Melepas: belum • Memasang: belum</td></tr>
+                      <tr><th>Predikat Sementara</th><td><span class="part-tag tag-blue" id="sumPredikat">Dalam Proses</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+        <!-- ==================== END MODULE 5 ==================== -->
+        <!-- ==================== END MODULE 5 ==================== -->
+
+      </div>
+
+      <footer class="footer-nav">
+        <button class="btn btn-ghost" id="btnPrev" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Sebelumnya</span>
+        </button>
+        <div class="footer-center">
+          <span id="footerModuleLabel">Modul 1: Peran Baterai</span>
+        </div>
+        <button class="btn btn-primary" id="btnNext">
+          <span>Berikutnya</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <div class="narr-subtitle" id="narrSubtitle" aria-live="polite" hidden>
+    <span class="narr-subtitle-badge"><span class="narr-subtitle-dot" aria-hidden="true"></span>NARASI</span>
+    <p class="narr-subtitle-text" id="narrSubtitleText"></p>
+    <button class="narr-subtitle-close" id="btnNarrCloseSub" type="button" aria-label="Hentikan narasi" title="Hentikan narasi">&#10005;</button>
+  </div>
+
+  <section id="printReport" aria-hidden="true"></section>
+
+  <!-- DRAWER PANDUAN PRAKTIKUM -->
+  <div class="tool-overlay" id="guideOverlay" hidden>
+    <aside class="tool-drawer" role="dialog" aria-modal="true" aria-labelledby="guideDrawerTitle">
+      <div class="tool-head">
+        <div>
+          <p class="card-eyebrow">PANDUAN PRAKTIKUM MANDIRI</p>
+          <h2 class="card-title" id="guideDrawerTitle">Checklist Aktivitas Bengkel</h2>
+          <p class="card-sub">Tugas tercentang <strong>otomatis</strong> saat kamu melakukan aktivitasnya di modul. Checklist 20 tugas ini khusus Mode 2D dan <strong>terpisah</strong> dari 5 langkah panduan di Mode 3D; Reset checklist tidak mengubah progres Mode 3D.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="btnCloseGuide" aria-label="Tutup panduan praktikum" title="Tutup (Esc)">&times;</button>
+      </div>
+      <div class="guide-progress-box">
+        <div class="guide-progress-top">
+          <span id="guideProgressText">0 dari 20 tugas selesai</span>
+          <button type="button" class="btn-link-small" id="btnResetGuide" title="Kosongkan kembali daftar checklist tugas">Reset checklist</button>
+        </div>
+        <div class="guide-progress-bar"><div id="guideProgressFill" style="width:0%"></div></div>
+      </div>
+      <div class="guide-task-list" id="guideTaskList"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL GLOSARIUM -->
+  <div class="tool-overlay glossary-overlay" id="glossaryOverlay" hidden>
+    <div class="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+      <div class="tool-head">
+        <div>
+          <p class="card-eyebrow">KAMUS TEKNIS SISWA OTOMOTIF</p>
+          <h2 class="card-title" id="glossaryTitle">Glosarium Istilah Baterai &amp; Kelistrikan</h2>
+          <p class="card-sub">Cari istilah, filter berdasarkan kategori, atau tekan Bacakan untuk mendengar penjelasan.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="btnCloseGlossary" aria-label="Tutup glosarium" title="Tutup (Esc)">&times;</button>
+      </div>
+      <div class="glossary-toolbar">
+        <div class="glossary-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="glossarySearch" class="glossary-search-input" placeholder="Cari istilah atau singkatan (mis. CCA, sulfatasi, OCV)..." autocomplete="off" />
+        </div>
+        <span class="glossary-count" id="glossaryCount">28 istilah</span>
+      </div>
+      <div class="glossary-cat-bar" id="glossaryCatBar">
+        <button type="button" class="glossary-cat-btn active" data-cat="all">Semua</button>
+        <button type="button" class="glossary-cat-btn" data-cat="ukur">Pengukuran &amp; Diagnosis</button>
+        <button type="button" class="glossary-cat-btn" data-cat="konstruksi">Konstruksi &amp; Tipe</button>
+        <button type="button" class="glossary-cat-btn" data-cat="kimia">Reaksi Kimia</button>
+        <button type="button" class="glossary-cat-btn" data-cat="kelistrikan">Kelistrikan Mobil</button>
+        <button type="button" class="glossary-cat-btn" data-cat="k3">K3 &amp; Perawatan</button>
+      </div>
+      <div class="glossary-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="appToast" role="status" aria-live="polite" hidden>
+    <span class="app-toast-icon" aria-hidden="true">&#10003;</span>
+    <div class="app-toast-body">
+      <strong id="appToastTitle">Tugas Praktikum Selesai!</strong>
+      <span id="appToastMsg"></span>
+    </div>
+  </div>
+
+  <script src="narration.js"></script>
+  <script src="foto.js"></script>
+  <script src="rig.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
